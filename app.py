@@ -2,8 +2,8 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-# 1. UI & NEXT CHAPTER BRANDING
-st.set_page_config(page_title="NEXT CHAPTER CENTRAL", page_icon="🏀", layout="wide")
+# 1. UI & 4ATD PRO AM BRANDING
+st.set_page_config(page_title="4ATD PRO AM CENTRAL", page_icon="🏀", layout="wide")
 
 st.markdown("""
     <style>
@@ -11,39 +11,40 @@ st.markdown("""
     div[data-testid="stToolbar"] {visibility: hidden;} [data-testid="stStatusWidget"] {display: none;}
     .block-container { padding: 0rem !important; margin: 0rem !important; }
     .stApp { 
-        background: radial-gradient(circle at top, #0A192F 0%, #020617 100%); 
+        background: radial-gradient(circle at top, #3D1C02 0%, #1A0D00 100%); 
         color: #f0f0f0; 
     }
     div[data-testid="stMetric"] { 
-        background: rgba(30, 58, 138, 0.15) !important; 
+        background: rgba(139, 69, 19, 0.15) !important; 
         backdrop-filter: blur(15px);
-        border: 1px solid rgba(255, 140, 0, 0.3) !important; 
+        border: 1px solid rgba(204, 85, 0, 0.4) !important; 
         border-radius: 15px !important; 
         padding: 20px !important;
         box-shadow: 0 4px 15px rgba(0,0,0,0.3);
     }
     .header-banner { 
         padding: 30px; text-align: center; 
-        background: linear-gradient(90deg, #FF8C00 0%, #FFA500 50%, #FF8C00 100%);
-        color: #020617; font-family: 'Impact', sans-serif; font-size: 32px;
+        background: linear-gradient(90deg, #8B4513 0%, #CC5500 50%, #8B4513 100%);
+        color: #FFFFFF; font-family: 'Impact', sans-serif; font-size: 32px;
         letter-spacing: 2px; text-transform: uppercase;
+        border-bottom: 3px solid #FFFFFF;
     }
     @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
-    .ticker-wrap { width: 100%; overflow: hidden; background: #1E3A8A; color: #FF8C00; padding: 10px 0; border-bottom: 2px solid #FF8C00; }
+    .ticker-wrap { width: 100%; overflow: hidden; background: #3D1C02; color: #FFFFFF; padding: 10px 0; border-bottom: 2px solid #CC5500; }
     .ticker-content { display: inline-block; white-space: nowrap; animation: ticker 40s linear infinite; }
     .ticker-item { display: inline-block; margin-right: 80px; font-weight: bold; font-size: 15px; }
     .stTabs [data-baseweb="tab-list"] { gap: 10px; }
     .stTabs [data-baseweb="tab"] {
-        background-color: rgba(30, 58, 138, 0.2);
+        background-color: rgba(204, 85, 0, 0.2);
         border-radius: 5px 5px 0 0;
         color: white;
     }
-    .stTabs [aria-selected="true"] { background-color: #FF8C00 !important; color: #020617 !important; }
+    .stTabs [aria-selected="true"] { background-color: #CC5500 !important; color: #FFFFFF !important; }
     </style>
     """, unsafe_allow_html=True)
 
-# 2. DATA ENGINE - UPDATED WITH YOUR NEW PUBLISHED LINK
-URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSv4xfZCnn7BP2I3tQ_TSw58OWO5mrjq_NtnHkZhhiCZOjMsIbnH-d33Rzk9QdJZYx6ot7YkiEvcVUE/pub?output=csv"
+# 2. DATA ENGINE - UPDATED FOR 4ATD PRO AM
+URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRKhd5egAdNDGnSCn9qtlQT5w7JI39EIGMncmpOW-z8077_igLjDkktvrQVN4KEmcIn3GBLAzveX84b/pub?output=csv"
 
 @st.cache_data(ttl=60)
 def load_data():
@@ -103,7 +104,7 @@ def get_stats(dataframe, group):
     return m
 
 # 4. DIALOG CARDS
-@st.dialog("🏀 DRAFT SCOUTING REPORT", width="large")
+@st.dialog("🏀 PRO AM SCOUTING REPORT", width="large")
 def show_card(name, stats_df, raw_df, is_player=True):
     row = stats_df.loc[name]
     st.title(f"{'👤' if is_player else '🏘️'} {name}")
@@ -143,12 +144,12 @@ elif full_df is not None:
     if not p_stats.empty:
         ticker_min = p_stats['GP'].max() * 0.4
         qualified_p = p_stats[p_stats['GP'] >= ticker_min]
-        leads = [f"⚡ {c}: {qualified_p.nlargest(1, f'{c}/G').index[0]} ({qualified_p.nlargest(1, f'{c}/G').iloc[0][f'{c}/G']})" for c in ['PTS', 'AST', 'REB', 'STL', 'BLK']]
+        leads = [f"🔥 {c}: {qualified_p.nlargest(1, f'{c}/G').index[0]} ({qualified_p.nlargest(1, f'{c}/G').iloc[0][f'{c}/G']})" for c in ['PTS', 'AST', 'REB', 'STL', 'BLK']]
         st.markdown(f'<div class="ticker-wrap"><div class="ticker-content"><span class="ticker-item">{" • ".join(leads)}</span></div></div>', unsafe_allow_html=True)
     
-    st.markdown(f'<div class="header-banner">🏀 NEXT CHAPTER DRAFT LEAGUE - {sel_box.upper()}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="header-banner">🏀 4ATD PRO AM LEAGUE - {sel_box.upper()}</div>', unsafe_allow_html=True)
 
-    tabs = st.tabs(["👤 PLAYERS", "🏘️ STANDINGS", "🔝 LEADERS", "⚔️ VERSUS", "🏆 POSTSEASON", "📖 HALL OF FAME", "🔐 THE VAULT"])
+    tabs = st.tabs(["👤 PLAYERS", "🏘️ STANDINGS", "🔝 LEADERS", "⚔️ VERSUS", "🏆 POSTSEASON", "📖 HISTORY", "🔐 THE VAULT"])
 
     with tabs[0]:
         p_disp = p_stats[['GP', 'PTS/G', 'AST/G', 'REB/G', '3PM/G', '3PA/G', 'FGM/G', 'FGA/G', 'TO/G', 'PIE', 'FG%', 'Total_DD', 'Total_TD']].sort_values('PIE', ascending=False)
@@ -167,7 +168,7 @@ elif full_df is not None:
         filt_p = p_stats[p_stats['GP'] >= l_min]
         l_cat = st.selectbox("Category", ["PTS/G", "REB/G", "AST/G", "STL/G", "BLK/G", "TO/G", "PIE"])
         t10 = filt_p.nlargest(10, l_cat)[[l_cat]]
-        st.plotly_chart(px.bar(t10, x=l_cat, y=t10.index, orientation='h', template="plotly_dark", color_discrete_sequence=['#FF8C00']), width="stretch")
+        st.plotly_chart(px.bar(t10, x=l_cat, y=t10.index, orientation='h', template="plotly_dark", color_discrete_sequence=['#CC5500']), width="stretch")
         st.dataframe(t10, width="stretch")
 
     with tabs[3]:
@@ -187,7 +188,7 @@ elif full_df is not None:
             c1, cm, c2 = st.columns([2, 1, 2])
             val1, val2 = d1[col], d2[col]
             c1.metric(f"{p1}", val1, round(val1-val2, 2))
-            cm.markdown(f"<div style='text-align:center; color:#FF8C00; border-bottom: 1px solid #333;'><strong>{label}</strong><br>{avg_df[col]:.1f}</div>", unsafe_allow_html=True)
+            cm.markdown(f"<div style='text-align:center; color:#CC5500; border-bottom: 1px solid #444;'><strong>{label}</strong><br>{avg_df[col]:.1f}</div>", unsafe_allow_html=True)
             c2.metric(f"{p2}", val2, round(val2-val1, 2))
 
     with tabs[4]:
@@ -204,7 +205,7 @@ elif full_df is not None:
             st.dataframe(ps_disp, width="stretch")
 
     with tabs[5]:
-        st.header("📖 NEXT CHAPTER HISTORY")
+        st.header("📖 4ATD HISTORY")
         hof_type = st.radio("Type", ["Players", "Teams"], key="hof_type_radio", horizontal=True)
         h_cols = ['PTS', 'REB', 'AST', 'STL', 'BLK', '3PM', 'TO']
         st.subheader("🌟 All-Time Single Game Records")
@@ -221,7 +222,7 @@ elif full_df is not None:
 
     with tabs[6]:
         st.header("🔐 THE VAULT")
-        if st.text_input("League Passcode", type="password") == "NEXT2026":
+        if st.text_input("League Passcode", type="password") == "4ATD2026":
             st.success("Access Granted.")
             adv = p_stats[p_stats['Played_GP'] > 0].reset_index().copy()
             if not adv.empty:
@@ -234,4 +235,4 @@ elif full_df is not None:
                 st.dataframe(adv[['Player/Team', 'Poss/G', 'PPS', 'TS%', 'OffRtg', 'DefRtg', 'PIE']].sort_values('PIE', ascending=False), hide_index=True)
 
     st.markdown("---")
-    st.markdown('<div style="text-align: center; color: #666; padding: 20px;">© 2026 NEXT CHAPTER DRAFT LEAGUE | THE NEW ERA</div>', unsafe_allow_html=True)
+    st.markdown('<div style="text-align: center; color: #888; padding: 20px;">© 2026 4ATD PRO AM LEAGUE | POWERED BY QWIKTV</div>', unsafe_allow_html=True)
